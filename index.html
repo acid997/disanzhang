@@ -1,0 +1,1236 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matplotlib数据可视化交互练习</title>
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Microsoft YaHei', Arial, sans-serif;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            box-shadow: 0 8px 25px rgba(0, 123, 255, 0.3);
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .exercise-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            border: 1px solid #e9ecef;
+            transition: transform 0.3s ease;
+        }
+
+        .exercise-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .exercise-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid #007bff;
+            padding-bottom: 1rem;
+        }
+
+        .exercise-title {
+            font-size: 1.5rem;
+            color: #007bff;
+            font-weight: 600;
+        }
+
+        .exercise-number {
+            background: #007bff;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            font-weight: bold;
+        }
+
+        .chart-container {
+            height: 500px;
+            margin-bottom: 1.5rem;
+            border: 1px solid #e9ecef;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .controls {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+        }
+
+        .control-group {
+            margin-bottom: 1rem;
+        }
+
+        .control-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #495057;
+        }
+
+        .slider-container {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .slider {
+            flex: 1;
+        }
+
+        .slider-value {
+            min-width: 60px;
+            text-align: center;
+            font-weight: bold;
+            color: #007bff;
+        }
+
+        select, input[type="range"] {
+            width: 100%;
+            padding: 0.5rem;
+            border: 1px solid #ced4da;
+            border-radius: 5px;
+            background: white;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .description {
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            padding: 1rem;
+            border-radius: 8px;
+            border-left: 4px solid #007bff;
+            font-size: 0.95rem;
+        }
+
+        .nav-tabs {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+            background: white;
+            padding: 1rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-tab {
+            background: #f8f9fa;
+            border: 2px solid #007bff;
+            border-radius: 25px;
+            padding: 0.8rem 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .nav-tab:hover {
+            background: #007bff;
+            color: white;
+        }
+
+        .nav-tab.active {
+            background: #007bff;
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .exercise-card {
+                padding: 1rem;
+            }
+            
+            .chart-container {
+                height: 400px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📊 Matplotlib数据可视化交互练习</h1>
+            <p>基于10个练习题目的交互式数据可视化展示</p>
+        </div>
+
+        <div class="nav-tabs" id="nav-tabs">
+            <!-- 导航标签将通过JavaScript动态生成 -->
+        </div>
+
+        <!-- 练习1: 单组柱形图 -->
+        <div class="exercise-card" id="exercise-1">
+            <div class="exercise-header">
+                <h2 class="exercise-title">练习1: 单组柱形图</h2>
+                <div class="exercise-number">#1</div>
+            </div>
+            
+            <div class="description">
+                <p><strong>题目:</strong> 统计电商平台5个品类的月销售额</p>
+                <p><strong>要求:</strong> 绘制柱形图，添加标题和轴标签</p>
+            </div>
+            
+            <div class="chart-container" id="chart-1"></div>
+            
+            <div class="controls">
+                <div class="control-group">
+                    <label class="control-label">显示数值标签:</label>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="show-values-1" checked>
+                        <label for="show-values-1">显示数值</label>
+                    </div>
+                </div>
+                
+                <div class="control-group">
+                    <label class="control-label">颜色主题:</label>
+                    <select id="color-theme-1">
+                        <option value="blue">蓝色系</option>
+                        <option value="green">绿色系</option>
+                        <option value="red">红色系</option>
+                        <option value="purple">紫色系</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- 练习2: 多组条形图 -->
+        <div class="exercise-card" id="exercise-2">
+            <div class="exercise-header">
+                <h2 class="exercise-title">练习2: 多组条形图</h2>
+                <div class="exercise-number">#2</div>
+            </div>
+            
+            <div class="description">
+                <p><strong>题目:</strong> 对比4个城市在两个季度的人均消费支出</p>
+                <p><strong>要求:</strong> 绘制水平条形图，实现多组数据对比</p>
+            </div>
+            
+            <div class="chart-container" id="chart-2"></div>
+            
+            <div class="controls">
+                <div class="control-group">
+                    <label class="control-label">条形宽度:</label>
+                    <div class="slider-container">
+                        <input type="range" class="slider" id="bar-width-2" min="0.2" max="0.5" step="0.05" value="0.35">
+                        <span class="slider-value" id="bar-width-value-2">0.35</span>
+                    </div>
+                </div>
+                
+                <div class="control-group">
+                    <label class="control-label">显示图例:</label>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="show-legend-2" checked>
+                        <label for="show-legend-2">显示图例</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 练习3: 箱形图 -->
+        <div class="exercise-card" id="exercise-3">
+            <div class="exercise-header">
+                <h2 class="exercise-title">练习3: 箱形图</h2>
+                <div class="exercise-number">#3</div>
+            </div>
+            
+            <div class="description">
+                <p><strong>题目:</strong> 分析三组不同工艺下生产零件的质量分布</p>
+                <p><strong>要求:</strong> 绘制箱形图，显示中位数和异常值</p>
+            </div>
+            
+            <div class="chart-container" id="chart-3"></div>
+            
+            <div class="controls">
+                <div class="control-group">
+                    <label class="control-label">显示异常值:</label>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="show-outliers-3" checked>
+                        <label for="show-outliers-3">显示异常值</label>
+                    </div>
+                </div>
+                
+                <div class="control-group">
+                    <label class="control-label">缺口显示:</label>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="show-notch-3">
+                        <label for="show-notch-3">显示缺口</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 练习4: 折线图 -->
+        <div class="exercise-card" id="exercise-4">
+            <div class="exercise-header">
+                <h2 class="exercise-title">练习4: 折线图</h2>
+                <div class="exercise-number">#4</div>
+            </div>
+            
+            <div class="description">
+                <p><strong>题目:</strong> 展示某公司营收和利润的年度变化趋势</p>
+                <p><strong>要求:</strong> 在同一坐标系内显示两条折线</p>
+            </div>
+            
+            <div class="chart-container" id="chart-4"></div>
+            
+            <div class="controls">
+                <div class="control-group">
+                    <label class="control-label">线条样式:</label>
+                    <select id="line-style-4">
+                        <option value="solid">实线</option>
+                        <option value="dash">虚线</option>
+                        <option value="dot">点线</option>
+                        <option value="dashdot">点划线</option>
+                    </select>
+                </div>
+                
+                <div class="control-group">
+                    <label class="control-label">显示标记点:</label>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="show-markers-4" checked>
+                        <label for="show-markers-4">显示标记</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 练习5: 直方图 -->
+        <div class="exercise-card" id="exercise-5">
+            <div class="exercise-header">
+                <h2 class="exercise-title">练习5: 直方图</h2>
+                <div class="exercise-number">#5</div>
+            </div>
+            
+            <div class="description">
+                <p><strong>题目:</strong> 分析班级学生数学成绩的频率分布</p>
+                <p><strong>要求:</strong> 将数据分为10个区间</p>
+            </div>
+            
+            <div class="chart-container" id="chart-5"></div>
+            
+            <div class="controls">
+                <div class="control-group">
+                    <label class="control-label">区间数量:</label>
+                    <div class="slider-container">
+                        <input type="range" class="slider" id="bins-count-5" min="5" max="20" step="1" value="10">
+                        <span class="slider-value" id="bins-count-value-5">10</span>
+                    </div>
+                </div>
+                
+                <div class="control-group">
+                    <label class="control-label">显示模式:</label>
+                    <select id="hist-mode-5">
+                        <option value="count">频数</option>
+                        <option value="probability">概率密度</option>
+                        <option value="probability density">概率密度函数</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- 练习6: 饼图 -->
+        <div class="exercise-card" id="exercise-6">
+            <div class="exercise-header">
+                <h2 class="exercise-title">练习6: 饼图</h2>
+                <div class="exercise-number">#6</div>
+            </div>
+            
+            <div class="description">
+                <p><strong>题目:</strong> 展示某项目团队成员的专业构成比例</p>
+                <p><strong>要求:</strong> 显示每个部分的百分比标签</p>
+            </div>
+            
+            <div class="chart-container" id="chart-6"></div>
+            
+            <div class="controls">
+                <div class="control-group">
+                    <label class="control-label">突出显示部分:</label>
+                    <select id="highlight-part-6">
+                        <option value="none">无突出</option>
+                        <option value="backend">后端开发</option>
+                        <option value="frontend">前端开发</option>
+                        <option value="design">UI/UX设计</option>
+                        <option value="testing">软件测试</option>
+                    </select>
+                </div>
+                
+                <div class="control-group">
+                    <label class="control-label">起始角度:</label>
+                    <div class="slider-container">
+                        <input type="range" class="slider" id="start-angle-6" min="0" max="360" step="15" value="90">
+                        <span class="slider-value" id="start-angle-value-6">90°</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 练习7: 气泡图 -->
+        <div class="exercise-card" id="exercise-7">
+            <div class="exercise-header">
+                <h2 class="exercise-title">练习7: 气泡图</h2>
+                <div class="exercise-number">#7</div>
+            </div>
+            
+            <div class="description">
+                <p><strong>题目:</strong> 探究不同城市人口、GDP与人均收入的关系</p>
+                <p><strong>要求:</strong> 用气泡大小和颜色映射第三个变量</p>
+            </div>
+            
+            <div class="chart-container" id="chart-7"></div>
+            
+            <div class="controls">
+                <div class="control-group">
+                    <label class="control-label">气泡大小缩放:</label>
+                    <div class="slider-container">
+                        <input type="range" class="slider" id="bubble-size-7" min="10" max="500" step="10" value="100">
+                        <span class="slider-value" id="bubble-size-value-7">100</span>
+                    </div>
+                </div>
+                
+                <div class="control-group">
+                    <label class="control-label">颜色映射:</label>
+                    <select id="color-mapping-7">
+                        <option value="income">按人均收入</option>
+                        <option value="gdp">按GDP</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- 练习8: 堆积面积图 -->
+        <div class="exercise-card" id="exercise-8">
+            <div class="exercise-header">
+                <h2 class="exercise-title">练习8: 堆积面积图</h2>
+                <div class="exercise-number">#8</div>
+            </div>
+            
+            <div class="description">
+                <p><strong>题目:</strong> 分析某APP活跃用户不同来源随月份的变化情况</p>
+                <p><strong>要求:</strong> 显示各来源的累积和</p>
+            </div>
+            
+            <div class="chart-container" id="chart-8"></div>
+            
+            <div class="controls">
+                <div class="control-group">
+                    <label class="control-label">透明度:</label>
+                    <div class="slider-container">
+                        <input type="range" class="slider" id="area-opacity-8" min="0.1" max="1.0" step="0.1" value="0.7">
+                        <span class="slider-value" id="area-opacity-value-8">0.7</span>
+                    </div>
+                </div>
+                
+                <div class="control-group">
+                    <label class="control-label">显示总量线:</label>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="show-total-8" checked>
+                        <label for="show-total-8">显示总量</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 练习9: 误差棒图 -->
+        <div class="exercise-card" id="exercise-9">
+            <div class="exercise-header">
+                <h2 class="exercise-title">练习9: 误差棒图</h2>
+                <div class="exercise-number">#9</div>
+            </div>
+            
+            <div class="description">
+                <p><strong>题目:</strong> 展现某实验在不同处理时间下，平均反应强度及其测量不确定性</p>
+                <p><strong>要求:</strong> 显示误差棒</p>
+            </div>
+            
+            <div class="chart-container" id="chart-9"></div>
+            
+            <div class="controls">
+                <div class="control-group">
+                    <label class="control-label">误差棒帽宽:</label>
+                    <div class="slider-container">
+                        <input type="range" class="slider" id="error-cap-9" min="0" max="15" step="1" value="5">
+                        <span class="slider-value" id="error-cap-value-9">5</span>
+                    </div>
+                </div>
+                
+                <div class="control-group">
+                    <label class="control-label">标记样式:</label>
+                    <select id="marker-style-9">
+                        <option value="circle">圆形</option>
+                        <option value="square">方形</option>
+                        <option value="diamond">菱形</option>
+                        <option value="cross">十字</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- 练习10: 雷达图 -->
+        <div class="exercise-card" id="exercise-10">
+            <div class="exercise-header">
+                <h2 class="exercise-title">练习10: 雷达图</h2>
+                <div class="exercise-number">#10</div>
+            </div>
+            
+            <div class="description">
+                <p><strong>题目:</strong> 对比两款产品在5个关键性能指标上的得分表现</p>
+                <p><strong>要求:</strong> 以多边形形式展示多维数据</p>
+            </div>
+            
+            <div class="chart-container" id="chart-10"></div>
+            
+            <div class="controls">
+                <div class="control-group">
+                    <label class="control-label">填充区域:</label>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="fill-area-10" checked>
+                        <label for="fill-area-10">填充区域</label>
+                    </div>
+                </div>
+                
+                <div class="control-group">
+                    <label class="control-label">线条样式:</label>
+                    <select id="line-style-10">
+                        <option value="solid">实线</option>
+                        <option value="dash">虚线</option>
+                        <option value="dot">点线</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 练习数据
+        const exerciseData = {
+            // 练习1数据
+            exercise1: {
+                categories: ['电子产品', '服装鞋帽', '家居百货', '美妆个护', '食品生鲜'],
+                sales: [550, 420, 280, 390, 610]
+            },
+            
+            // 练习2数据
+            exercise2: {
+                cities: ['北京', '上海', '广州', '深圳'],
+                q1_spend: [8500, 9200, 6800, 7800],
+                q2_spend: [8900, 9500, 7200, 8200]
+            },
+            
+            // 练习3数据
+            exercise3: {
+                data_a: [45, 48, 52, 55, 58, 60, 62, 65, 68, 70, 72, 75, 78, 80, 82, 85, 88, 90, 92, 95],
+                data_b: [50, 52, 55, 58, 60, 62, 65, 68, 70, 72, 75, 78, 80, 82, 85, 88, 90, 92, 95, 98],
+                data_c: [55, 58, 60, 62, 65, 68, 70, 72, 75, 78, 80, 82, 85, 88, 90, 92, 95, 98, 100, 102]
+            },
+            
+            // 练习4数据
+            exercise4: {
+                years: [2018, 2019, 2020, 2021, 2022, 2023],
+                revenue: [120, 150, 180, 220, 260, 300],
+                profit: [25, 30, 35, 45, 55, 65]
+            },
+            
+            // 练习5数据
+            exercise5: {
+                math_scores: [65, 72, 78, 82, 85, 88, 90, 92, 95, 98, 85, 78, 82, 88, 92, 95, 85, 78, 82, 88, 92, 95, 98, 85, 78, 82, 88, 92, 95, 98]
+            },
+            
+            // 练习6数据
+            exercise6: {
+                roles: ['后端开发', '前端开发', 'UI/UX设计', '软件测试'],
+                counts: [8, 6, 3, 4]
+            },
+            
+            // 练习7数据
+            exercise7: {
+                cities: ['北京', '上海', '广州', '深圳', '杭州', '成都'],
+                population: [2154, 2428, 1530, 1303, 981, 1658],
+                gdp: [3610, 3870, 2820, 3060, 1810, 2080],
+                income: [15.8, 16.2, 13.5, 14.8, 14.2, 12.8]
+            },
+            
+            // 练习8数据
+            exercise8: {
+                months: ['1月', '2月', '3月', '4月', '5月', '6月', '7月', '8月', '9月', '10月', '11月', '12月'],
+                organic_traffic: [120, 135, 150, 165, 180, 195, 210, 225, 240, 255, 270, 285],
+                ads_traffic: [80, 90, 100, 110, 120, 130, 140, 150, 160, 170, 180, 190],
+                content_traffic: [60, 70, 80, 90, 100, 110, 120, 130, 140, 150, 160, 170]
+            },
+            
+            // 练习9数据
+            exercise9: {
+                time_points: [1, 2, 3, 4, 5, 6, 7, 8],
+                mean_intensity: [25, 38, 52, 68, 75, 82, 88, 92],
+                std_dev: [3, 4, 5, 6, 4, 3, 2, 1]
+            },
+            
+            // 练习10数据
+            exercise10: {
+                metrics: ['性能', '易用性', '稳定性', '安全性', '扩展性'],
+                product_a_scores: [8, 7, 9, 8, 6],
+                product_b_scores: [7, 9, 8, 7, 8]
+            }
+        };
+
+        // 初始化所有图表
+        function initializeCharts() {
+            createExercise1Chart();
+            createExercise2Chart();
+            createExercise3Chart();
+            createExercise4Chart();
+            createExercise5Chart();
+            createExercise6Chart();
+            createExercise7Chart();
+            createExercise8Chart();
+            createExercise9Chart();
+            createExercise10Chart();
+            
+            // 创建导航标签
+            createNavigationTabs();
+            
+            // 初始化滑块值显示
+            initializeSliderValues();
+        }
+
+        // 练习1: 单组柱形图
+        function createExercise1Chart() {
+            const data = exerciseData.exercise1;
+            
+            const trace = {
+                x: data.categories,
+                y: data.sales,
+                type: 'bar',
+                marker: {
+                    color: '#1f77b4',
+                    line: {
+                        color: 'white',
+                        width: 2
+                    }
+                }
+            };
+            
+            const layout = {
+                title: '电商平台各品类月销售额',
+                xaxis: { title: '商品品类' },
+                yaxis: { title: '销售额 (万元)' },
+                showlegend: false
+            };
+            
+            Plotly.newPlot('chart-1', [trace], layout);
+            
+            // 添加交互控制
+            document.getElementById('show-values-1').addEventListener('change', updateExercise1Chart);
+            document.getElementById('color-theme-1').addEventListener('change', updateExercise1Chart);
+        }
+
+        function updateExercise1Chart() {
+            const showValues = document.getElementById('show-values-1').checked;
+            const colorTheme = document.getElementById('color-theme-1').value;
+            
+            const colors = {
+                blue: '#1f77b4',
+                green: '#2ca02c',
+                red: '#d62728',
+                purple: '#9467bd'
+            };
+            
+            const data = exerciseData.exercise1;
+            const annotations = showValues ? data.sales.map((value, i) => ({
+                x: data.categories[i],
+                y: value + 20,
+                text: value + '万',
+                showarrow: false,
+                font: { size: 12 }
+            })) : [];
+            
+            const update = {
+                marker: { color: colors[colorTheme] },
+                text: showValues ? data.sales.map(v => v + '万') : [],
+                textposition: 'outside'
+            };
+            
+            const layoutUpdate = {
+                annotations: annotations
+            };
+            
+            Plotly.update('chart-1', update, layoutUpdate);
+        }
+
+        // 练习2: 多组条形图
+        function createExercise2Chart() {
+            const data = exerciseData.exercise2;
+            
+            const trace1 = {
+                y: data.cities,
+                x: data.q1_spend,
+                type: 'bar',
+                name: '第一季度',
+                orientation: 'h',
+                marker: { color: 'skyblue' }
+            };
+            
+            const trace2 = {
+                y: data.cities,
+                x: data.q2_spend,
+                type: 'bar',
+                name: '第二季度',
+                orientation: 'h',
+                marker: { color: 'lightcoral' }
+            };
+            
+            const layout = {
+                title: '各城市季度人均消费支出对比',
+                xaxis: { title: '人均消费支出 (元)' },
+                yaxis: { title: '城市' },
+                barmode: 'group'
+            };
+            
+            Plotly.newPlot('chart-2', [trace1, trace2], layout);
+            
+            document.getElementById('bar-width-2').addEventListener('input', updateExercise2Chart);
+            document.getElementById('show-legend-2').addEventListener('change', updateExercise2Chart);
+        }
+
+        function updateExercise2Chart() {
+            const barWidth = parseFloat(document.getElementById('bar-width-2').value);
+            const showLegend = document.getElementById('show-legend-2').checked;
+            
+            const update = {
+                width: barWidth
+            };
+            
+            const layoutUpdate = {
+                showlegend: showLegend
+            };
+            
+            Plotly.restyle('chart-2', update, [0, 1]);
+            Plotly.relayout('chart-2', layoutUpdate);
+            
+            // 更新滑块值显示
+            document.getElementById('bar-width-value-2').textContent = barWidth.toFixed(2);
+        }
+
+        // 练习3: 箱形图
+        function createExercise3Chart() {
+            const data = exerciseData.exercise3;
+            
+            const trace1 = {
+                y: data.data_a,
+                type: 'box',
+                name: '工艺A',
+                boxpoints: 'outliers'
+            };
+            
+            const trace2 = {
+                y: data.data_b,
+                type: 'box',
+                name: '工艺B',
+                boxpoints: 'outliers'
+            };
+            
+            const trace3 = {
+                y: data.data_c,
+                type: 'box',
+                name: '工艺C',
+                boxpoints: 'outliers'
+            };
+            
+            const layout = {
+                title: '不同工艺下零件质量分布箱形图',
+                yaxis: { title: '零件质量 (克)' }
+            };
+            
+            Plotly.newPlot('chart-3', [trace1, trace2, trace3], layout);
+            
+            document.getElementById('show-outliers-3').addEventListener('change', updateExercise3Chart);
+            document.getElementById('show-notch-3').addEventListener('change', updateExercise3Chart);
+        }
+
+        function updateExercise3Chart() {
+            const showOutliers = document.getElementById('show-outliers-3').checked;
+            const showNotch = document.getElementById('show-notch-3').checked;
+            
+            const update = {
+                boxpoints: showOutliers ? 'outliers' : false,
+                notch: showNotch
+            };
+            
+            Plotly.restyle('chart-3', update, [0, 1, 2]);
+        }
+
+        // 练习4: 折线图
+        function createExercise4Chart() {
+            const data = exerciseData.exercise4;
+            
+            const trace1 = {
+                x: data.years,
+                y: data.revenue,
+                type: 'scatter',
+                mode: 'lines+markers',
+                name: '营收',
+                line: { color: 'blue' }
+            };
+            
+            const trace2 = {
+                x: data.years,
+                y: data.profit,
+                type: 'scatter',
+                mode: 'lines+markers',
+                name: '利润',
+                line: { color: 'red' }
+            };
+            
+            const layout = {
+                title: '公司年度营收和利润趋势',
+                xaxis: { title: '年份' },
+                yaxis: { title: '金额 (亿元)' }
+            };
+            
+            Plotly.newPlot('chart-4', [trace1, trace2], layout);
+            
+            document.getElementById('line-style-4').addEventListener('change', updateExercise4Chart);
+            document.getElementById('show-markers-4').addEventListener('change', updateExercise4Chart);
+        }
+
+        function updateExercise4Chart() {
+            const lineStyle = document.getElementById('line-style-4').value;
+            const showMarkers = document.getElementById('show-markers-4').checked;
+            
+            const dashStyles = {
+                solid: null,
+                dash: 'dash',
+                dot: 'dot',
+                dashdot: 'dashdot'
+            };
+            
+            const mode = showMarkers ? 'lines+markers' : 'lines';
+            
+            const update = {
+                mode: mode,
+                line: { dash: dashStyles[lineStyle] }
+            };
+            
+            Plotly.restyle('chart-4', update, [0, 1]);
+        }
+
+        // 练习5: 直方图
+        function createExercise5Chart() {
+            const data = exerciseData.exercise5;
+            
+            const trace = {
+                x: data.math_scores,
+                type: 'histogram',
+                nbinsx: 10,
+                marker: {
+                    color: 'lightblue',
+                    line: {
+                        color: 'black',
+                        width: 1
+                    }
+                }
+            };
+            
+            const layout = {
+                title: '学生数学成绩分布直方图',
+                xaxis: { title: '数学成绩' },
+                yaxis: { title: '频数' }
+            };
+            
+            Plotly.newPlot('chart-5', [trace], layout);
+            
+            document.getElementById('bins-count-5').addEventListener('input', updateExercise5Chart);
+            document.getElementById('hist-mode-5').addEventListener('change', updateExercise5Chart);
+        }
+
+        function updateExercise5Chart() {
+            const binsCount = parseInt(document.getElementById('bins-count-5').value);
+            const histMode = document.getElementById('hist-mode-5').value;
+            
+            const update = {
+                nbinsx: binsCount,
+                histnorm: histMode === 'count' ? '' : histMode
+            };
+            
+            Plotly.restyle('chart-5', update);
+            
+            document.getElementById('bins-count-value-5').textContent = binsCount;
+        }
+
+        // 练习6: 饼图
+        function createExercise6Chart() {
+            const data = exerciseData.exercise6;
+            
+            const trace = {
+                labels: data.roles,
+                values: data.counts,
+                type: 'pie',
+                hole: 0.3
+            };
+            
+            const layout = {
+                title: '项目团队成员专业构成'
+            };
+            
+            Plotly.newPlot('chart-6', [trace], layout);
+            
+            document.getElementById('highlight-part-6').addEventListener('change', updateExercise6Chart);
+            document.getElementById('start-angle-6').addEventListener('input', updateExercise6Chart);
+        }
+
+        function updateExercise6Chart() {
+            const highlightPart = document.getElementById('highlight-part-6').value;
+            const startAngle = parseInt(document.getElementById('start-angle-6').value);
+            
+            const data = exerciseData.exercise6;
+            const pull = [0, 0, 0, 0];
+            
+            if (highlightPart !== 'none') {
+                const indexMap = {
+                    backend: 0, frontend: 1, design: 2, testing: 3
+                };
+                pull[indexMap[highlightPart]] = 0.1;
+            }
+            
+            const update = {
+                pull: [pull],
+                rotation: startAngle
+            };
+            
+            Plotly.restyle('chart-6', update);
+            
+            document.getElementById('start-angle-value-6').textContent = startAngle + '°';
+        }
+
+        // 练习7: 气泡图
+        function createExercise7Chart() {
+            const data = exerciseData.exercise7;
+            
+            const trace = {
+                x: data.population,
+                y: data.gdp,
+                mode: 'markers',
+                marker: {
+                    size: data.population.map(p => p * 0.1),
+                    color: data.income,
+                    colorscale: 'Viridis',
+                    showscale: true,
+                    colorbar: {
+                        title: '人均收入 (万元)'
+                    }
+                },
+                text: data.cities,
+                hoverinfo: 'text+x+y'
+            };
+            
+            const layout = {
+                title: '城市人口、GDP与人均收入关系气泡图',
+                xaxis: { title: '人口 (万人)' },
+                yaxis: { title: 'GDP (亿元)' }
+            };
+            
+            Plotly.newPlot('chart-7', [trace], layout);
+            
+            document.getElementById('bubble-size-7').addEventListener('input', updateExercise7Chart);
+            document.getElementById('color-mapping-7').addEventListener('change', updateExercise7Chart);
+        }
+
+        function updateExercise7Chart() {
+            const bubbleSize = parseInt(document.getElementById('bubble-size-7').value);
+            const colorMapping = document.getElementById('color-mapping-7').value;
+            
+            const data = exerciseData.exercise7;
+            const colorData = colorMapping === 'income' ? data.income : data.gdp;
+            const colorbarTitle = colorMapping === 'income' ? '人均收入 (万元)' : 'GDP (亿元)';
+            
+            const update = {
+                'marker.size': [data.population.map(p => p * bubbleSize / 100)],
+                'marker.color': [colorData],
+                'marker.colorbar.title': [colorbarTitle]
+            };
+            
+            Plotly.restyle('chart-7', update);
+            
+            document.getElementById('bubble-size-value-7').textContent = bubbleSize;
+        }
+
+        // 练习8: 堆积面积图
+        function createExercise8Chart() {
+            const data = exerciseData.exercise8;
+            
+            const trace1 = {
+                x: data.months,
+                y: data.organic_traffic,
+                type: 'scatter',
+                fill: 'tozeroy',
+                name: '自然流量',
+                stackgroup: 'one'
+            };
+            
+            const trace2 = {
+                x: data.months,
+                y: data.ads_traffic,
+                type: 'scatter',
+                fill: 'tonexty',
+                name: '广告投放',
+                stackgroup: 'one'
+            };
+            
+            const trace3 = {
+                x: data.months,
+                y: data.content_traffic,
+                type: 'scatter',
+                fill: 'tonexty',
+                name: '内容营销',
+                stackgroup: 'one'
+            };
+            
+            const layout = {
+                title: 'APP活跃用户来源堆积面积图',
+                xaxis: { title: '月份' },
+                yaxis: { title: '活跃用户数 (万人)' }
+            };
+            
+            Plotly.newPlot('chart-8', [trace1, trace2, trace3], layout);
+            
+            document.getElementById('area-opacity-8').addEventListener('input', updateExercise8Chart);
+            document.getElementById('show-total-8').addEventListener('change', updateExercise8Chart);
+        }
+
+        function updateExercise8Chart() {
+            const areaOpacity = parseFloat(document.getElementById('area-opacity-8').value);
+            const showTotal = document.getElementById('show-total-8').checked;
+            
+            // 更新透明度
+            const update = {
+                opacity: areaOpacity
+            };
+            
+            Plotly.restyle('chart-8', update, [0, 1, 2]);
+            
+            document.getElementById('area-opacity-value-8').textContent = areaOpacity.toFixed(1);
+        }
+
+        // 练习9: 误差棒图
+        function createExercise9Chart() {
+            const data = exerciseData.exercise9;
+            
+            const trace = {
+                x: data.time_points,
+                y: data.mean_intensity,
+                error_y: {
+                    type: 'data',
+                    array: data.std_dev,
+                    visible: true
+                },
+                type: 'scatter',
+                mode: 'markers+lines'
+            };
+            
+            const layout = {
+                title: '实验反应强度随处理时间变化（含误差棒）',
+                xaxis: { title: '处理时间 (小时)' },
+                yaxis: { title: '反应强度' }
+            };
+            
+            Plotly.newPlot('chart-9', [trace], layout);
+            
+            document.getElementById('error-cap-9').addEventListener('input', updateExercise9Chart);
+            document.getElementById('marker-style-9').addEventListener('change', updateExercise9Chart);
+        }
+
+        function updateExercise9Chart() {
+            const errorCap = parseInt(document.getElementById('error-cap-9').value);
+            const markerStyle = document.getElementById('marker-style-9').value;
+            
+            const markerSymbols = {
+                circle: 'circle',
+                square: 'square',
+                diamond: 'diamond',
+                cross: 'cross'
+            };
+            
+            const update = {
+                'error_y.width': errorCap,
+                'marker.symbol': markerSymbols[markerStyle]
+            };
+            
+            Plotly.restyle('chart-9', update);
+            
+            document.getElementById('error-cap-value-9').textContent = errorCap;
+        }
+
+        // 练习10: 雷达图
+        function createExercise10Chart() {
+            const data = exerciseData.exercise10;
+            
+            // 雷达图需要闭合数据
+            const metrics = [...data.metrics, data.metrics[0]];
+            const scoresA = [...data.product_a_scores, data.product_a_scores[0]];
+            const scoresB = [...data.product_b_scores, data.product_b_scores[0]];
+            
+            const trace1 = {
+                r: scoresA,
+                theta: metrics,
+                fill: 'toself',
+                name: '产品A',
+                line: { color: 'blue' }
+            };
+            
+            const trace2 = {
+                r: scoresB,
+                theta: metrics,
+                fill: 'toself',
+                name: '产品B',
+                line: { color: 'red' }
+            };
+            
+            const layout = {
+                title: '产品性能对比雷达图',
+                polar: {
+                    radialaxis: {
+                        visible: true,
+                        range: [0, 10]
+                    }
+                },
+                showlegend: true
+            };
+            
+            Plotly.newPlot('chart-10', [trace1, trace2], layout);
+            
+            document.getElementById('fill-area-10').addEventListener('change', updateExercise10Chart);
+            document.getElementById('line-style-10').addEventListener('change', updateExercise10Chart);
+        }
+
+        function updateExercise10Chart() {
+            const fillArea = document.getElementById('fill-area-10').checked;
+            const lineStyle = document.getElementById('line-style-10').value;
+            
+            const dashStyles = {
+                solid: null,
+                dash: 'dash',
+                dot: 'dot'
+            };
+            
+            const update = {
+                fill: fillArea ? 'toself' : 'none',
+                'line.dash': dashStyles[lineStyle]
+            };
+            
+            Plotly.restyle('chart-10', update, [0, 1]);
+        }
+
+        // 创建导航标签
+        function createNavigationTabs() {
+            const navTabs = document.getElementById('nav-tabs');
+            const exercises = document.querySelectorAll('.exercise-card');
+            
+            exercises.forEach((exercise, index) => {
+                const exerciseId = exercise.id;
+                const exerciseTitle = exercise.querySelector('.exercise-title').textContent;
+                
+                const tab = document.createElement('div');
+                tab.className = 'nav-tab';
+                tab.textContent = `练习${index + 1}`;
+                tab.setAttribute('data-target', exerciseId);
+                
+                tab.addEventListener('click', () => {
+                    // 移除所有active类
+                    document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+                    // 添加active类到当前标签
+                    tab.classList.add('active');
+                    // 滚动到对应练习
+                    exercise.scrollIntoView({ behavior: 'smooth' });
+                });
+                
+                navTabs.appendChild(tab);
+            });
+            
+            // 默认激活第一个标签
+            if (navTabs.firstChild) {
+                navTabs.firstChild.classList.add('active');
+            }
+        }
+
+        // 初始化滑块值显示
+        function initializeSliderValues() {
+            const sliders = document.querySelectorAll('input[type="range"]');
+            sliders.forEach(slider => {
+                const valueDisplay = slider.nextElementSibling;
+                if (valueDisplay && valueDisplay.classList.contains('slider-value')) {
+                    if (slider.id.includes('angle')) {
+                        valueDisplay.textContent = slider.value + '°';
+                    } else {
+                        valueDisplay.textContent = slider.value;
+                    }
+                }
+                
+                // 添加输入事件监听
+                slider.addEventListener('input', function() {
+                    const valueDisplay = this.nextElementSibling;
+                    if (valueDisplay && valueDisplay.classList.contains('slider-value')) {
+                        if (this.id.includes('angle')) {
+                            valueDisplay.textContent = this.value + '°';
+                        } else {
+                            valueDisplay.textContent = this.value;
+                        }
+                    }
+                });
+            });
+        }
+
+        // 页面加载完成后初始化
+        document.addEventListener('DOMContentLoaded', initializeCharts);
+    </script>
+</body>
+</html>
